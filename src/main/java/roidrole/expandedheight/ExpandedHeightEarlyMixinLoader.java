@@ -32,7 +32,7 @@ public class ExpandedHeightEarlyMixinLoader implements IFMLLoadingPlugin, IEarly
 
 	@Override
 	public String getModContainerClass() {
-		return null;
+		return ExpandedHeightContainer.class.getName();
 	}
 
 	@Nullable
