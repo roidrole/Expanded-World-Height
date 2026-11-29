@@ -1,13 +1,11 @@
 package roidrole.expandedheight;
 
-import com.google.common.eventbus.EventBus;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.storage.SaveHandler;
 import net.minecraft.world.storage.WorldInfo;
 import net.minecraftforge.fml.common.*;
-import net.minecraftforge.fml.common.versioning.DependencyParser;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import roidrole.expandedheight.config.ConfigManager;
@@ -27,19 +25,6 @@ public class ExpandedHeightCoreContainer extends DummyModContainer implements Wo
 		meta.modId = Tags.MOD_ID + "core";
 		meta.name = Tags.MOD_NAME + " Core";
 		meta.version = Tags.VERSION;
-		DependencyParser dependencyParser = new DependencyParser(Tags.MOD_ID, FMLCommonHandler.instance().getSide());
-		DependencyParser.DependencyInfo info = dependencyParser.parseDependencies(dependencies);
-		meta.dependencies = info.dependencies;
-		meta.dependants = info.dependants;
-		meta.authorList = Collections.singletonList("roidrole");
-		meta.credits = "__sayys";
-		meta.description = "Higher Worlds";
-		meta.logoFile = "/logo.png";
-	}
-
-	@Override
-	public boolean registerBus(EventBus bus, LoadController controller) {
-		return true;
 	}
 
 	@Override

@@ -56,6 +56,7 @@ dependencies {
     //runtimeOnly 'curse.maven:realistic-terrain-generation-237989:2782568'
     //runtimeOnly 'curse.maven:fluidlogged-api-485654:8445863
     //runtimeOnly 'net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg'
+    runtimeOnly 'curse.maven:hesperus-620262:4724647'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))
@@ -71,6 +72,7 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:fluidlogged-api-485654:8445863')
     compileOnly rfg.deobf('net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg')
     compileOnly rfg.deobf('curse.maven:distant-horizons-508933:9004743')
+    compileOnly rfg.deobf('curse.maven:hesperus-620262:4724647')
 
 
     // Example - Dependency descriptor:
