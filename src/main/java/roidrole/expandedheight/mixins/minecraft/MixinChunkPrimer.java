@@ -1,9 +1,13 @@
 package roidrole.expandedheight.mixins.minecraft;
 
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.world.chunk.ChunkPrimer;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import roidrole.expandedheight.config.ConfigManager;
 
 @Mixin(ChunkPrimer.class)
@@ -44,4 +48,16 @@ public abstract class MixinChunkPrimer {
 	private int useActualHeight2(int constant){
 		return ConfigManager.primerHeight - 1;
 	}
+
+	@Inject(
+		method = "setBlockState",
+		at = @At("HEAD"),
+		cancellable = true
+	)
+	private void rejectTooHighYPos(int x, int y, int z, IBlockState state, CallbackInfo ci){
+		if(y > ConfigManager.primerHeight){
+			ci.cancel();
+		}
+	}
+
 }

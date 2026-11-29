@@ -47,6 +47,7 @@ public class ConfigManager {
 	}
 
 	static {
+		ExpandedHeightContainer.LOGGER.info("Reading height configurations...");
 		worldHeight = new Int2IntOpenHashMap();
 		worldHeight.defaultReturnValue(ExpandedHeightConfig.defaultWorldHeight);
 		int globalMaxHeight = -1;
