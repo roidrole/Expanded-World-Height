@@ -9,7 +9,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class ExpandedHeightEarlyMixinLoader implements IFMLLoadingPlugin, IEarlyMixinLoader {
+//To make sure we run after forge
+@IFMLLoadingPlugin.SortingIndex(2000)
+public class ExpandedHeightCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 	@Override
 	public List<String> getMixinConfigs() {
 		return Arrays.asList(
@@ -32,7 +34,7 @@ public class ExpandedHeightEarlyMixinLoader implements IFMLLoadingPlugin, IEarly
 
 	@Override
 	public String getModContainerClass() {
-		return ExpandedHeightContainer.class.getName();
+		return ExpandedHeightCoreContainer.class.getName();
 	}
 
 	@Nullable

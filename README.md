@@ -18,6 +18,7 @@ For better results, you should consider overhauling worldgen to benefit from the
 - BriefMariGold, for adding a few patches to Depths Update
 - MasterEnderman, for making the wonderful logo
 - Karnatour, for helping out with Distant Horizons compat
+- pepelys, for making Pulsar Lighting Engine compatible with this mod
 
 All the people who tested the early builds of the mod and reported issues:
 - Penteractgaming

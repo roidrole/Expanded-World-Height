@@ -1,12 +1,19 @@
 package roidrole.expandedheight;
 
+import net.minecraftforge.fml.common.Mod;
 import zone.rong.mixinbooter.Context;
 import zone.rong.mixinbooter.ILateMixinLoader;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class ExpandedHeightLateMixinLoader implements ILateMixinLoader {
+@Mod(
+	modid = Tags.MOD_ID,
+	name = Tags.MOD_NAME,
+	version = Tags.VERSION,
+	dependencies = ExpandedHeightCoreContainer.dependencies
+)
+public class ExpandedHeightMod implements ILateMixinLoader {
 	@Override
 	public List<String> getMixinConfigs() {
 		return Arrays.asList(

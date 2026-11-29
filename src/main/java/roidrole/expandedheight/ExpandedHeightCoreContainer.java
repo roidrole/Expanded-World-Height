@@ -15,17 +15,17 @@ import roidrole.expandedheight.config.ExpandedHeightConfig;
 
 import java.util.*;
 
-public class ExpandedHeightContainer extends DummyModContainer implements WorldAccessContainer {
+public class ExpandedHeightCoreContainer extends DummyModContainer implements WorldAccessContainer {
 
 	public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_ID);
 
-	private static final String dependencies = "required:configanytime;required:mixinbooter@[10.7,)";
+	public static final String dependencies = "required:configanytime;required:mixinbooter@[10.7,)";
 
-	public ExpandedHeightContainer() {
+	public ExpandedHeightCoreContainer() {
 		super(new ModMetadata());
 		ModMetadata meta = this.getMetadata();
-		meta.modId = Tags.MOD_ID;
-		meta.name = Tags.MOD_NAME;
+		meta.modId = Tags.MOD_ID + "core";
+		meta.name = Tags.MOD_NAME + " Core";
 		meta.version = Tags.VERSION;
 		DependencyParser dependencyParser = new DependencyParser(Tags.MOD_ID, FMLCommonHandler.instance().getSide());
 		DependencyParser.DependencyInfo info = dependencyParser.parseDependencies(dependencies);
