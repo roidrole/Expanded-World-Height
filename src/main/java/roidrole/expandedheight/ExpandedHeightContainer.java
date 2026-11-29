@@ -59,7 +59,7 @@ public class ExpandedHeightContainer extends DummyModContainer implements WorldA
 	@Override
 	public void readData(SaveHandler handler, WorldInfo info, Map<String, NBTBase> propertyMap, NBTTagCompound tag) {
 		int[] heights = tag.getIntArray("heights");
-		if(heights == null){
+		if(heights.length == 0){
 			//Assume the mod was just added
 			return;
 		}
