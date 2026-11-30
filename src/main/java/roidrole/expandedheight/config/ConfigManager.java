@@ -20,7 +20,7 @@ public class ConfigManager {
 	public static final int buildLimit;
 
 	// Because of SPacketChunkData and PlayerChunkMapEntry, 512 is the limit
-	// Because of Chunk NBT, 4096 is the limit
+	// Because of Chunk NBT and Distant Horizons, 4096 is the limit
 	// Because of BlockPos.toLong, 16384 is the limit
 	public static final int absoluteHeightLimit = 512;
 
