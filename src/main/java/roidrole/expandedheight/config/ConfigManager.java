@@ -50,7 +50,7 @@ public class ConfigManager {
 		ExpandedHeightCoreContainer.LOGGER.info("Reading height configurations...");
 		worldHeight = new Int2IntOpenHashMap();
 		worldHeight.defaultReturnValue(ExpandedHeightConfig.defaultWorldHeight);
-		int globalMaxHeight = -1;
+		int globalMaxHeight = ExpandedHeightConfig.defaultWorldHeight;
 		File heightFile = new File("config/expandedheight/heights.json");
 		if(!heightFile.exists()){
 			File tempFile;
