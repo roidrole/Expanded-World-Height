@@ -31,4 +31,13 @@ public abstract class MixinWorldProvider {
 	public int getHeight() {
 		return expandedheight_height;
 	}
+
+	/**
+	 * @author roidrole
+	 * @reason Use custom height
+	 */
+	@Overwrite(remap = false)
+	public int getActualHeight(){
+		return expandedheight_height;
+	}
 }

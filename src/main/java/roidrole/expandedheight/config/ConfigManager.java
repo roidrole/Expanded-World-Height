@@ -22,16 +22,9 @@ public class ConfigManager {
 	// Because of SPacketChunkData and PlayerChunkMapEntry, 512 is the limit
 	// Because of Chunk NBT and Distant Horizons, 4096 is the limit
 	// Because of BlockPos.toLong, 16384 is the limit
-	public static final int absoluteHeightLimit = 512;
+	public static final int absoluteHeightLimit = 4096;
 
 	public static final Int2IntMap worldHeight;
-
-	public static int getHeightSectionMask(int height){
-		if(height == 512){
-			return 0xFFFFFFFF;
-		}
-		return (1 << (height/16)) - 1;
-	}
 
 	public static int getMask(int height){
 		height |= (height >> 1);

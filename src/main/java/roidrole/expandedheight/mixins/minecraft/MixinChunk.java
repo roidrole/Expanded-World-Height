@@ -1,14 +1,20 @@
 package roidrole.expandedheight.mixins.minecraft;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import net.minecraft.network.PacketBuffer;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import roidrole.expandedheight.config.ConfigManager;
 
 @Mixin(value = Chunk.class, priority = 1200)
@@ -19,6 +25,10 @@ public abstract class MixinChunk {
 
 	@Shadow
 	private int queuedLightChecks;
+
+	@Shadow
+	@Final
+	private ExtendedBlockStorage[] storageArrays;
 
 	@ModifyConstant(
 		method = {"<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V", "isEmptyBetween"},
@@ -92,5 +102,47 @@ public abstract class MixinChunk {
 	private int useWorldSize(int constant){
 		// 16 (x) * 16 (z) * world.getHeight()/16 (y)
 		return 16 * this.world.getHeight();
+	}
+
+	@Inject(
+		method = "read",
+		at = @At("HEAD")
+	)
+	private void readSectionMasks(
+		PacketBuffer buf,
+		int availableSections,
+		boolean groundUpContinuous,
+		CallbackInfo ci,
+		@Share("availableSections") LocalRef<int[]> eh_sectionMasks
+	){
+		//One mask is good for 16 sections
+		int[] sectionMasks = new int[this.storageArrays.length/16];
+		for (int i = 0; i < sectionMasks.length; i++) {
+			sectionMasks[i] = buf.readShort() & 0xFFFF;
+		}
+		eh_sectionMasks.set(sectionMasks);
+	}
+
+	@Definition(id = "availableSections", local = @Local(type = int.class, argsOnly = true))
+	@Expression("availableSections")
+	@ModifyExpressionValue(
+		method = "read",
+		at = @At("MIXINEXTRAS:EXPRESSION")
+	)
+	private int useCorrectMask(
+		int original,
+		@Local(name = {"i", "j"}) int loopIndex,
+		@Share("availableSections") LocalRef<int[]> eh_sectionMasks
+	){
+		return eh_sectionMasks.get()[loopIndex/16];
+	}
+
+	@Expression("1 << ?")
+	@ModifyExpressionValue(
+		method = "read",
+		at = @At(value = "MIXINEXTRAS:EXPRESSION")
+	)
+	private int useAppropriateShift(int result, @Local(name = {"i", "j"}) int loopIndex){
+		return 1 << (loopIndex & 15);
 	}
 }

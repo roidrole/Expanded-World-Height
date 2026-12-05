@@ -9,6 +9,7 @@
 	},
 	"compatibilityLevel": "JAVA_8",
 	"mixins": [
+		"AccSPacketMultiblockChange",
 		"MixinAnvilChunkLoader",
 		"MixinChunk",
 		"MixinChunkCache",
@@ -21,6 +22,8 @@
 		"MixinNetHandlerPlayServer",
 		"MixinPlayerChunkMapEntry",
 		"MixinSPacketChunkData",
+		"MixinSPacketMultiblockChange",
+		"MixinSPacketMultiblockChange$BlockUpdateData",
 		"MixinWorld",
 		"MixinWorldProvider"
 	],
