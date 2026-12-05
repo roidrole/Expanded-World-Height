@@ -49,9 +49,9 @@ dependencies {
     //runtimeOnly 'curse.maven:terrafirmacraft-302973:3645502'
     //runtimeOnly 'curse.maven:nothirium-624960:7441674'
     //runtimeOnly 'curse.maven:renderlib-624967:6461209'
-    //runtimeOnly 'curse.maven:alfheim-lighting-engine-910715:6687458'
+    runtimeOnly 'curse.maven:alfheim-lighting-engine-910715:10014222'
     //runtimeOnly 'curse.maven:fbp-666575:7287527'
-    //runtimeOnly 'curse.maven:red-core-873867:7455761'
+    runtimeOnly 'curse.maven:red-core-873867:7455761'
     //runtimeOnly 'curse.maven:rltweaker2-734347:6518808'
     //runtimeOnly 'curse.maven:realistic-terrain-generation-237989:2782568'
     //runtimeOnly 'curse.maven:fluidlogged-api-485654:8445863
