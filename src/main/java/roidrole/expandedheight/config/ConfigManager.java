@@ -98,7 +98,7 @@ public class ConfigManager {
 						height += 1;
 					}
 					if (height > absoluteHeightLimit) {
-						ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Capping it to " + absoluteHeightLimit, height, name);
+						ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Capping it to {}", height, name, absoluteHeightLimit);
 						height = absoluteHeightLimit;
 					}
 					if (height > globalMaxHeight) {
