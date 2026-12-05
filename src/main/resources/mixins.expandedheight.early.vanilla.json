@@ -11,9 +11,11 @@
 	"mixins": [
 		"AccSPacketMultiblockChange",
 		"MixinAnvilChunkLoader",
+		"MixinBiome",
 		"MixinChunk",
 		"MixinChunkCache",
 		"MixinChunkGeneratorFlat",
+		"MixinChunkGeneratorOverworld",
 		"MixinChunkPrimer",
 		"MixinCommandBase",
 		"MixinCommandFill",
