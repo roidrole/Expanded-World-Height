@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(AnvilChunkLoader.class)
 public abstract class MixinAnvilChunkLoader {
@@ -42,5 +43,16 @@ public abstract class MixinAnvilChunkLoader {
 		if(index < array.length){
 			original.call(array, index, value);
 		}
+	}
+
+	@ModifyVariable(
+		method = "readChunkFromNBT",
+		at = @At(
+			value = "STORE"
+		),
+		name = "i1"
+	)
+	private int returnUnsignedByte(int i1){
+		return i1 & 0xFF;
 	}
 }
