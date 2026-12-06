@@ -57,13 +57,14 @@ dependencies {
     //runtimeOnly 'curse.maven:fluidlogged-api-485654:8445863
     //runtimeOnly 'net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg'
     runtimeOnly 'curse.maven:biometweaker-228895:3112142'
+    runtimeOnly 'curse.maven:yungs-better-caves-340583:3003242'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))
     compileOnly rfg.deobf('curse.maven:terrafirmacraft-302973:3645502')
     compileOnly rfg.deobf('curse.maven:nothirium-624960:7441674')
     compileOnly rfg.deobf('curse.maven:renderlib-624967:6461209')
-    compileOnly rfg.deobf('curse.maven:alfheim-lighting-engine-910715:6687458')
+    compileOnly rfg.deobf('curse.maven:alfheim-lighting-engine-910715:10014222')
     compileOnly rfg.deobf('curse.maven:fbp-666575:7287527')
     compileOnly rfg.deobf('curse.maven:fanciest-block-particles-1653899:8655640')
     compileOnly rfg.deobf('curse.maven:red-core-873867:7455761')
@@ -72,6 +73,7 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:fluidlogged-api-485654:8445863')
     compileOnly rfg.deobf('net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg')
     compileOnly rfg.deobf('curse.maven:distant-horizons-508933:9004743')
+    compileOnly rfg.deobf('curse.maven:yungs-better-caves-340583:3003242')
 
 
     // Example - Dependency descriptor:
