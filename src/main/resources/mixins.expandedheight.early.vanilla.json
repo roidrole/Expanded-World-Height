@@ -20,6 +20,7 @@
 		"MixinCommandBase",
 		"MixinCommandFill",
 		"MixinFlatGeneratorInfo",
+		"MixinMapGenCaves",
 		"MixinMinecraftServer",
 		"MixinNetHandlerPlayServer",
 		"MixinPlayerChunkMapEntry",

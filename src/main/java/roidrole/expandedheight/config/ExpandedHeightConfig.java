@@ -7,6 +7,16 @@ import net.minecraftforge.common.config.Config;
 public class ExpandedHeightConfig {
 	public static int defaultWorldHeight = 256;
 
+	@Config.Comment({
+		"In vanilla, generation attempts are spread along the entire y from 8 to max + 8",
+		"Since this mod increases total height, here is your option to increase their frequency",
+		"The base chance is divided by this value. It has to be an integer"
+	})
+	@Config.RangeInt(min = 1)
+	public static int caveAttemptDivider = 4;
+	@Config.RangeInt(min = 0, max = ConfigManager.absoluteHeightLimit - 8)
+	public static int maxCaveHeight = 240;
+
 	static {
 		ConfigAnytime.register(ExpandedHeightConfig.class);
 	}
