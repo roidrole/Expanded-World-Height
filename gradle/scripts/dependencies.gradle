@@ -77,6 +77,7 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:distant-horizons-508933:9004743')
     compileOnly rfg.deobf('curse.maven:yungs-better-caves-340583:3003242')
     compileOnly rfg.deobf('curse.maven:noisethreader-1153744:7522969')
+    compileOnly rfg.deobf('curse.maven:yungs-better-caves-unleashed-1723493:9636354')
 
 
     // Example - Dependency descriptor:
