@@ -58,6 +58,8 @@ dependencies {
     //runtimeOnly 'net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg'
     runtimeOnly 'curse.maven:biometweaker-228895:3112142'
     runtimeOnly 'curse.maven:yungs-better-caves-340583:3003242'
+    //runtimeOnly 'curse.maven:noisethreader-1153744:7522969'
+    //runtimeOnly 'curse.maven:fermiumbooter-968474:10090517'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))
@@ -74,6 +76,7 @@ dependencies {
     compileOnly rfg.deobf('net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg')
     compileOnly rfg.deobf('curse.maven:distant-horizons-508933:9004743')
     compileOnly rfg.deobf('curse.maven:yungs-better-caves-340583:3003242')
+    compileOnly rfg.deobf('curse.maven:noisethreader-1153744:7522969')
 
 
     // Example - Dependency descriptor:
