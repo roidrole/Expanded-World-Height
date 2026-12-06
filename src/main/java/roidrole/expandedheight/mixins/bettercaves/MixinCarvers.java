@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
-//Priority 1200 to be abe to target NoiseThreader mixins
+//Priority 1200 to be able to target NoiseThreader mixins
 @Mixin(value = {CaveCarver.class, CavernCarver.class}, priority = 1200)
 public abstract class MixinCarvers {
 	@Shadow(remap = false)
