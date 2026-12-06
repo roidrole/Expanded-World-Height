@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class MixinVanillaCaveCarver extends MapGenCaves {
 	@ModifyConstant(
 		method = "addTunnel",
-		constant = @Constant(intValue = 248)
+		constant = @Constant(intValue = 248),
+		remap = false
 	)
 	private int useWorldHeightMinusEight(int constant){
 		return this.world.getHeight() - 8;
