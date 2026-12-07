@@ -13,6 +13,24 @@ You shouldn't need to depend on this mod for anything. Just make sure to use Wor
 ## Modpack devs
 For better results, you should consider overhauling worldgen to benefit from the additional world height. Worldgen mods tend to assume 255 to be the build limit. If they do, make an issue so they can get patched.
 
+## Compatibility
+
+### Compatible Mods
+- Celeritas
+- Fluidlogged API
+- Fancier/Fanciest Block Particles
+- Nothirium
+- Pulsar Lighting Engine
+- Realistic Terrain Generator
+- TerraFirmaCraft
+
+And many others. This list is far from exhaustive
+
+### Known Incompatibilities
+- Alfheim Lighting Engine
+- Distant Horizons biome tint at high heights
+- Phosphor/Hesperus
+
 ## Credits
 - __sayys, for creating Depths Update, which was a reference on how to get higher worlds to work
 - BriefMariGold, for adding a few patches to Depths Update
