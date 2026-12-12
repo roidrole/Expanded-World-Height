@@ -31,6 +31,7 @@ And many others. This list is far from exhaustive
 ### Known Incompatibilities
 - Alfheim Lighting Engine
 - Distant Horizons biome tint at high heights
+- Lost Cities generation is still limited to 256. Support is possible, but it's a lot of work. PRs appreciated!
 - Phosphor/Hesperus
 
 ## Credits

@@ -23,6 +23,7 @@ public class ExpandedHeightMod implements ILateMixinLoader {
 			"mixins.expandedheight.celeritas.json",
 			"mixins.expandedheight.distanthorizons.json",
 			"mixins.expandedheight.fbp.json",
+			"mixins.expandedheight.lostcities.json",
 			"mixins.expandedheight.nothirium.json",
 			"mixins.expandedheight.rltweaker.json",
 			"mixins.expandedheight.rtg.json",
