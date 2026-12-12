@@ -10,7 +10,7 @@ import roidrole.expandedheight.injected.AddSPacketMultiBlockChange;
 
 @Mixin(SPacketMultiBlockChange.BlockUpdateData.class)
 public abstract class MixinSPacketMultiblockChange$BlockUpdateData {
-	@Shadow(remap = false)
+	@Shadow(remap = false, aliases = "field_180093_a")
 	@Final
 	SPacketMultiBlockChange this$0;
 
