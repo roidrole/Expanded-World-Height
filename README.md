@@ -8,7 +8,7 @@ It achieves this compatibility with limitations compared to both other mods. Nam
 - Some mods will have support PRs
 
 ## Mod dev
-You shouldn't need to depend on this mod for anything. Just make sure to use World.getHeight(), a vanilla method, instead of hard-coding 256 as the world height. The min height can still be assumed to be 0. If your mod needs to have higher worlds, you may depend on this mod. An API allowing to force per-dimension height will likely come in the future
+You shouldn't need to depend on this mod for anything. Just make sure to use `world.getHeight()` (for most things) or `world.getActualHeight()` (for worldgen), both vanilla methods, instead of hard-coding 256 as the world height. The min height can still be assumed to be 0. If your mod needs to have higher worlds, you may depend on this mod. An API allowing to force per-dimension height will likely come in the future
 
 ## Modpack devs
 For better results, you should consider overhauling worldgen to benefit from the additional world height. Worldgen mods tend to assume 255 to be the build limit. If they do, make an issue so they can get patched.
