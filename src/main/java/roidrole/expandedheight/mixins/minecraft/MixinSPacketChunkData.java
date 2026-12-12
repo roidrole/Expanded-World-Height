@@ -92,7 +92,7 @@ public abstract class MixinSPacketChunkData implements AddSPacketChunkData {
 		ordinal = 0,
 		argsOnly = true
 	)
-	private int useAppropriateMask(int original, @Local(name = "j") int j){
+	private int useAppropriateMask(int original, @Local(ordinal = 2) int j){
 		//Because one mask entry is for 256 blocks
 		return this.expandedworld_sectionMasks[j/16];
 	}
@@ -102,7 +102,7 @@ public abstract class MixinSPacketChunkData implements AddSPacketChunkData {
 		method = {"calculateChunkSize", "extractChunkData"},
 		at = @At(value = "MIXINEXTRAS:EXPRESSION")
 	)
-	private int useAppropriateShift(int result, @Local(name = "j") int j){
+	private int useAppropriateShift(int result, @Local(ordinal = 2) int j){
 		return 1 << (j & 15);
 	}
 
@@ -157,7 +157,7 @@ public abstract class MixinSPacketChunkData implements AddSPacketChunkData {
 		int p_189556_3_,
 		CallbackInfoReturnable<Integer> cir,
 		@Share("empty") LocalIntRef empty,
-		@Local(name = "j") int j
+		@Local(ordinal = 2) int j
 	){
 		this.expandedworld_sectionMasks[j/16] &= ~(empty.get() << (j & 15));
 		empty.set(1);
