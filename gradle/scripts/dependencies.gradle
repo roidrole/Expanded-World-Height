@@ -62,6 +62,7 @@ dependencies {
     runtimeOnly 'curse.maven:noisethreader-1153744:7522969'
     runtimeOnly 'curse.maven:fermiumbooter-968474:10090517'
     runtimeOnly 'curse.maven:cave-generator-298582:3587417'
+    runtimeOnly 'curse.maven:nether-api-1306115:9271331'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))

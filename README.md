@@ -20,6 +20,7 @@ For better results, you should consider overhauling worldgen to benefit from the
 - Celeritas
 - Fluidlogged API
 - Fancier/Fanciest Block Particles
+- NetherAPI — set `Tall Nether` to `false`. The Nether will generate from 0 to worldgen height limit
 - Nothirium
 - Pulsar Lighting Engine
 - Realistic Terrain Generator

@@ -26,6 +26,7 @@ class ReaderBuildLimit {
 		File heightFile = new File("config/expandedheight/heights.json");
 		if(!heightFile.exists()){
 			worldHeight.put(0, 512);
+			worldHeight.put(-1, 256);
 			ConfigManager.writeJson(
 				heightFile,
 				new String[]{

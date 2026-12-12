@@ -31,6 +31,7 @@ class ReaderWorldgenHeight {
 			File heightFile = new File("config/expandedheight/heights_worldgen.json");
 			if (!heightFile.exists()) {
 				maxHeight.put(0, 512);
+				maxHeight.put(-1, 128);
 				ConfigManager.writeJson(
 					heightFile,
 					new String[]{
