@@ -14,6 +14,6 @@ public abstract class MixinHeightExtensionCheck {
 	 */
 	@Overwrite(remap = false)
 	public static int getMaxY(World world) {
-		return world.getHeight();
+		return world.getActualHeight();
 	}
 }

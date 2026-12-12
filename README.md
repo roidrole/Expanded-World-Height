@@ -16,6 +16,7 @@ For better results, you should consider overhauling worldgen to benefit from the
 ## Compatibility
 
 ### Compatible Mods
+- Cave Generator
 - Celeritas
 - Fluidlogged API
 - Fancier/Fanciest Block Particles

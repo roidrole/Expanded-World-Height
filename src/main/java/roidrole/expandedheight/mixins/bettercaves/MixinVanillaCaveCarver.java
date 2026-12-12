@@ -14,6 +14,6 @@ public abstract class MixinVanillaCaveCarver extends MapGenCaves {
 		remap = false
 	)
 	private int useWorldHeightMinusEight(int constant){
-		return this.world.getHeight() - 8;
+		return this.world.getActualHeight() - 8;
 	}
 }

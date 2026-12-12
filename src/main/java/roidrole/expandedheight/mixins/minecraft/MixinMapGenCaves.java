@@ -14,7 +14,7 @@ public abstract class MixinMapGenCaves extends MapGenBase {
 		constant = @Constant(intValue = 256)
 	)
 	private int useWorldHeight(int constant){
-		return this.world.getHeight();
+		return this.world.getActualHeight();
 	}
 
 	@ModifyConstant(
@@ -22,7 +22,7 @@ public abstract class MixinMapGenCaves extends MapGenBase {
 		constant = @Constant(intValue = 248)
 	)
 	private int useWorldHeightMinusEight(int constant){
-		return this.world.getHeight() - 8;
+		return this.world.getActualHeight() - 8;
 	}
 
 	@ModifyConstant(

@@ -31,12 +31,23 @@ public abstract class MixinChunk {
 	private ExtendedBlockStorage[] storageArrays;
 
 	@ModifyConstant(
-		method = {"<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V", "isEmptyBetween"},
+		method = "<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V",
 		constant = @Constant(
 			intValue = 256
 		)
 	)
-	private int useHeight(int constant){
+	private int useWorldgenHeight(int constant){
+		return this.world.getActualHeight();
+	}
+
+
+	@ModifyConstant(
+		method = "isEmptyBetween",
+		constant = @Constant(
+			intValue = 256
+		)
+	)
+	private int useWorldHeight(int constant){
 		return this.world.getHeight();
 	}
 

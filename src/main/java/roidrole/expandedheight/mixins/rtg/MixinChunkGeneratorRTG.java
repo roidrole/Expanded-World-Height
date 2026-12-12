@@ -20,6 +20,6 @@ public abstract class MixinChunkGeneratorRTG {
 		remap = false
 	)
 	private int useWorldHeight(int constant){
-		return this.world.getHeight();
+		return this.world.getActualHeight();
 	}
 }

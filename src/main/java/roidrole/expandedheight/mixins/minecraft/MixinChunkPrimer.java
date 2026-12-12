@@ -19,7 +19,7 @@ public abstract class MixinChunkPrimer {
 		)
 	)
 	private int useActualSize(int original){
-		return ConfigManager.primerVolume;
+		return ConfigManager.primerVolume();
 	}
 
 	@ModifyConstant(
@@ -30,7 +30,7 @@ public abstract class MixinChunkPrimer {
 		}
 	)
 	private static int yOffset(int original){
-		return original + ConfigManager.primerYBits - 8;
+		return original + ConfigManager.primerYBits() - 8;
 	}
 
 	@ModifyConstant(
@@ -38,7 +38,7 @@ public abstract class MixinChunkPrimer {
 		constant = @Constant(intValue = 256)
 	)
 	private int useActualHeight(int constant){
-		return ConfigManager.primerHeight;
+		return ConfigManager.primerHeight();
 	}
 
 	@ModifyConstant(
@@ -46,7 +46,7 @@ public abstract class MixinChunkPrimer {
 		constant = @Constant(intValue = 255)
 	)
 	private int useActualHeight2(int constant){
-		return ConfigManager.primerHeight - 1;
+		return ConfigManager.primerHeight() - 1;
 	}
 
 	@Inject(
@@ -55,7 +55,7 @@ public abstract class MixinChunkPrimer {
 		cancellable = true
 	)
 	private void rejectTooHighYPos(int x, int y, int z, IBlockState state, CallbackInfo ci){
-		if(y > ConfigManager.primerHeight){
+		if(y > ConfigManager.primerHeight()){
 			ci.cancel();
 		}
 	}

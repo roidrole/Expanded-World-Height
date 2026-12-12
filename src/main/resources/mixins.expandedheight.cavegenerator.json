@@ -1,0 +1,24 @@
+{
+	"package": "roidrole.expandedheight.mixins.cavegenerator",
+	"required": true,
+	"refmap": "mixins.expandedheight.refmap.json",
+	"target": "@env(DEFAULT)",
+	"minVersion": "0.8.5",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+		"AccPrimerContext",
+		"MixinBurrowGenerator",
+		"MixinCachedNoiseGenerator",
+		"MixinCachedNoiseHelper$Cache",
+		"MixinCavernGenerator",
+		"MixinConditions",
+		"MixinConditionSettings",
+		"MixinHeightMapLocator",
+		"MixinMapGenerator",
+		"MixinPositionFlags",
+		"MixinRavineGenerator",
+		"MixinWorldCarver"
+	],
+	"server": [],
+	"client": []
+}

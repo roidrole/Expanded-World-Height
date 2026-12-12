@@ -49,7 +49,7 @@ dependencies {
     //runtimeOnly 'curse.maven:terrafirmacraft-302973:3645502'
     //runtimeOnly 'curse.maven:nothirium-624960:7441674'
     //runtimeOnly 'curse.maven:renderlib-624967:6461209'
-    runtimeOnly 'curse.maven:alfheim-lighting-engine-910715:10014222'
+    runtimeOnly 'curse.maven:alfheim-lighting-engine-910715:6687458'
     //runtimeOnly 'curse.maven:fbp-666575:7287527'
     runtimeOnly 'curse.maven:red-core-873867:7455761'
     //runtimeOnly 'curse.maven:rltweaker2-734347:6518808'
@@ -57,9 +57,11 @@ dependencies {
     //runtimeOnly 'curse.maven:fluidlogged-api-485654:8445863
     //runtimeOnly 'net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg'
     runtimeOnly 'curse.maven:biometweaker-228895:3112142'
-    runtimeOnly 'curse.maven:yungs-better-caves-340583:3003242'
-    //runtimeOnly 'curse.maven:noisethreader-1153744:7522969'
-    //runtimeOnly 'curse.maven:fermiumbooter-968474:10090517'
+    runtimeOnly 'curse.maven:biometweakercore-270116:2527645'
+    //runtimeOnly 'curse.maven:yungs-better-caves-340583:3003242'
+    runtimeOnly 'curse.maven:noisethreader-1153744:7522969'
+    runtimeOnly 'curse.maven:fermiumbooter-968474:10090517'
+    runtimeOnly 'curse.maven:cave-generator-298582:3587417'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))
@@ -75,9 +77,11 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:fluidlogged-api-485654:8445863')
     compileOnly rfg.deobf('net.optifine:optifine:1.12.2-HD_U_G5_unpatched_srg')
     compileOnly rfg.deobf('curse.maven:distant-horizons-508933:9004743')
+    compileOnly rfg.deobf('curse.maven:biometweaker-228895:3112142')
     compileOnly rfg.deobf('curse.maven:yungs-better-caves-340583:3003242')
     compileOnly rfg.deobf('curse.maven:noisethreader-1153744:7522969')
     compileOnly rfg.deobf('curse.maven:yungs-better-caves-unleashed-1723493:9636354')
+    compileOnly rfg.deobf('curse.maven:cave-generator-298582:3587417')
 
 
     // Example - Dependency descriptor:

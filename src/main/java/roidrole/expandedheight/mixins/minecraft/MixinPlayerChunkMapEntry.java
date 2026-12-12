@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import roidrole.expandedheight.injected.AddSPacketChunkData;
 import roidrole.expandedheight.injected.AddSPacketMultiBlockChange;
@@ -132,7 +135,7 @@ public abstract class MixinPlayerChunkMapEntry {
 	)
 	private void sendTESeparately(CallbackInfo ci){
 		for (int i = 0; i < expandedheight_changes.length; i++) {
-			sendTEData(i);
+			expandedHeight_sendTEData(i);
 		}
 	}
 	//Instead of carrying a separate bit mask, we can write in the packet itself when it's not used
@@ -169,7 +172,7 @@ public abstract class MixinPlayerChunkMapEntry {
 			if(changes == 0){
 				continue;
 			}
-			sendTEData(i);
+			expandedHeight_sendTEData(i);
 			short[] changedBlock = this.expandedheight_changedBlock[i];
 
 			//Can't call constructor because it calls BlockUpdateData#getPos before we set vertical index
@@ -205,7 +208,8 @@ public abstract class MixinPlayerChunkMapEntry {
 	}
 
 	//----- Helper functions -----
-	private void sendTEData(int verticalIndex){
+	@Unique
+	private void expandedHeight_sendTEData(int verticalIndex){
 		short[] changedBlock = this.expandedheight_changedBlock[verticalIndex];
 		for (short offset : changedBlock) {
 			//Would have rather WrapOperation it, but here we are...

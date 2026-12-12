@@ -20,7 +20,7 @@ public abstract class MixinChunkGeneratorOverworld {
 		constant = @Constant(intValue = 32)
 	)
 	private int useWorldHeight(int constant, int x, int z, ChunkPrimer primer){
-		return this.world.getHeight()/8;
+		return this.world.getActualHeight()/8;
 	}
 
 	@ModifyConstant(
@@ -28,7 +28,7 @@ public abstract class MixinChunkGeneratorOverworld {
 		constant = @Constant(intValue = 33)
 	)
 	private int useWorldHeight2(int constant){
-		return this.world.getHeight()/8 + 1;
+		return this.world.getActualHeight()/8 + 1;
 	}
 
 	@ModifyConstant(
@@ -36,7 +36,7 @@ public abstract class MixinChunkGeneratorOverworld {
 		constant = @Constant(intValue = 825)
 	)
 	private int useWorldHeight3(int constant){
-		return 25 * (this.world.getHeight()/8 + 1);
+		return 25 * (this.world.getActualHeight()/8 + 1);
 	}
 
 	//There is a linear fade to air, I assume this to be to avoid a cutoff. Since the height is expanded, we can simply move the cutoff
@@ -45,6 +45,6 @@ public abstract class MixinChunkGeneratorOverworld {
 		constant = @Constant(intValue = 29)
 	)
 	private int modifyUpperDensityFade(int constant) {
-		return this.world.getHeight()/8 - 3;
+		return this.world.getActualHeight()/8 - 3;
 	}
 }

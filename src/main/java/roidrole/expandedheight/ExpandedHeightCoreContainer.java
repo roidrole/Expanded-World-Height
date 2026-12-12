@@ -5,13 +5,19 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.storage.SaveHandler;
 import net.minecraft.world.storage.WorldInfo;
-import net.minecraftforge.fml.common.*;
+import net.minecraftforge.fml.common.DummyModContainer;
+import net.minecraftforge.fml.common.ModMetadata;
+import net.minecraftforge.fml.common.StartupQuery;
+import net.minecraftforge.fml.common.WorldAccessContainer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import roidrole.expandedheight.config.ConfigManager;
 import roidrole.expandedheight.config.ExpandedHeightConfig;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 public class ExpandedHeightCoreContainer extends DummyModContainer implements WorldAccessContainer {
 
@@ -30,10 +36,10 @@ public class ExpandedHeightCoreContainer extends DummyModContainer implements Wo
 	@Override
 	public NBTTagCompound getDataForWriting(SaveHandler handler, WorldInfo info) {
 		NBTTagCompound tag = new NBTTagCompound();
-		int[] heights = new int[ConfigManager.worldHeight.size() * 2 + 1];
+		int[] heights = new int[ConfigManager.getBuildLimitMap().size() * 2 + 1];
 		int index = 0;
 		heights[index++] = ExpandedHeightConfig.defaultWorldHeight;
-		for (Int2IntMap.Entry entry : ConfigManager.worldHeight.int2IntEntrySet()) {
+		for (Int2IntMap.Entry entry : ConfigManager.getBuildLimitMap().int2IntEntrySet()) {
 			heights[index++] = entry.getIntKey();
 			heights[index++] = entry.getIntValue();
 		}
@@ -53,9 +59,9 @@ public class ExpandedHeightCoreContainer extends DummyModContainer implements Wo
 			dimensionMessages.add(String.format("Default: %s -> %s", heights[0], ExpandedHeightConfig.defaultWorldHeight));
 		}
 		for (int i = 1; i < heights.length;) {
-			if(ConfigManager.worldHeight.get(heights[i++]) < heights[i++]){
+			if(ConfigManager.getBuildLimitMap().get(heights[i++]) < heights[i++]){
 				int dimId = heights[i - 2];
-				dimensionMessages.add(String.format("Dimension %s: %s -> %s", dimId, heights[i - 1], ConfigManager.worldHeight.get(dimId)));
+				dimensionMessages.add(String.format("Dimension %s: %s -> %s", dimId, heights[i - 1], ConfigManager.getBuildLimitMap().get(dimId)));
 			}
 		}
 		if(dimensionMessages.isEmpty()){

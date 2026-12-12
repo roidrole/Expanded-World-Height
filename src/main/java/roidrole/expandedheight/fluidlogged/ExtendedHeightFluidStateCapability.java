@@ -22,7 +22,7 @@ public class ExtendedHeightFluidStateCapability implements IFluidStateCapability
 		World world = chunk.getWorld();
 		int height;
 		if(world == null){
-			height = ConfigManager.primerHeight;
+			height = ConfigManager.globalMaxHeight();
 		} else {
 			height = world.getHeight();
 		}

@@ -13,6 +13,6 @@ public abstract class MixinMinecraftServer {
 	 */
 	@Overwrite
 	public int getBuildLimit() {
-		return ConfigManager.buildLimit;
+		return ConfigManager.globalMaxHeight();
 	}
 }

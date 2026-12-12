@@ -14,6 +14,6 @@ public abstract class MixinBetterCavesUtils {
 		remap = false
 	)
 	private static int useWorldHeightMinusOne(int constant){
-		return ConfigManager.primerHeight;
+		return ConfigManager.primerHeight();
 	}
 }

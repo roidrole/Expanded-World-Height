@@ -13,12 +13,13 @@ import java.util.List;
 	version = Tags.VERSION,
 	dependencies = ExpandedHeightCoreContainer.dependencies
 )
-@SuppressWarnings("deprecation")
 public class ExpandedHeightMod implements ILateMixinLoader {
 	@Override
 	public List<String> getMixinConfigs() {
 		return Arrays.asList(
+			"mixins.expandedheight.biometweaker.json",
 			"mixins.expandedheight.bettercaves.json",
+			"mixins.expandedheight.cavegenerator.json",
 			"mixins.expandedheight.celeritas.json",
 			"mixins.expandedheight.distanthorizons.json",
 			"mixins.expandedheight.fbp.json",

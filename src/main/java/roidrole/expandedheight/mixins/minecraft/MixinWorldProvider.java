@@ -13,6 +13,8 @@ import roidrole.expandedheight.config.ConfigManager;
 public abstract class MixinWorldProvider {
 	@Unique
 	private int expandedheight_height;
+	@Unique
+	private int expandedheight_worldgenHeight;
 
 	@Inject(
 		method = "setDimension",
@@ -20,7 +22,8 @@ public abstract class MixinWorldProvider {
 		remap = false
 	)
 	private void setHeight(int dim, CallbackInfo ci){
-		this.expandedheight_height = ConfigManager.worldHeight.get(dim);
+		this.expandedheight_height = ConfigManager.getBuildLimitMap().get(dim);
+		this.expandedheight_worldgenHeight = ConfigManager.getWorldgenHeightMap().get(dim);
 	}
 
 	/**
@@ -38,6 +41,6 @@ public abstract class MixinWorldProvider {
 	 */
 	@Overwrite(remap = false)
 	public int getActualHeight(){
-		return expandedheight_height;
+		return expandedheight_worldgenHeight;
 	}
 }

@@ -1,32 +1,46 @@
 package roidrole.expandedheight.config;
 
-import com.google.gson.JsonParseException;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
-import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import roidrole.expandedheight.ExpandedHeightCoreContainer;
 
 import java.io.*;
 
-public class ConfigManager {
-	// The max volume of a chunk primer. Should be 16×16×max_height
-	public static final int primerVolume;
-	public static final int primerYBits;
-	public static final int primerHeight;
-
-	// This is common to all worlds. Use only in NetServerPlayHandler
-	public static final int buildLimit;
+//Lazy-loading of all config files. Final for better inlining
+public final class ConfigManager {
 
 	// Because of SPacketChunkData and PlayerChunkMapEntry, 512 is the limit
 	// Because of Chunk NBT and Distant Horizons, 4096 is the limit
 	// Because of BlockPos.toLong, 16384 is the limit
 	public static final int absoluteHeightLimit = 4096;
 
-	public static final Int2IntMap worldHeight;
+	//Please prefer using world.getHeight() or getPrimerHeight() wherever possible
+	public static int globalMaxHeight(){
+		return ReaderBuildLimit.buildLimit;
+	}
+	//Please prefer using world.getHeight() wherever possible.
+	public static Int2IntMap getBuildLimitMap(){
+		return ReaderBuildLimit.worldHeight;
+	}
+	public static int primerHeight(){
+		return ReaderWorldgenHeight.primerHeight;
+	}
+	public static int primerYBits(){
+		return ReaderWorldgenHeight.primerYBits;
+	}
+	public static int primerVolume(){
+		return ReaderWorldgenHeight.primerVolume;
+	}
+	//Please prefer using world.getActualHeight() wherever possible.
+	public static Int2IntMap getWorldgenHeightMap(){
+		return ReaderWorldgenHeight.maxHeight;
+	}
 
+	//Assumes height > 1.
 	public static int getMask(int height){
+		height -= 1;
 		height |= (height >> 1);
 		height |= (height >> 2);
 		height |= (height >> 4);
@@ -36,79 +50,59 @@ public class ConfigManager {
 	}
 
 	public static int getOverworldHeight(){
-		return worldHeight.get(0);
+		return ReaderBuildLimit.worldHeight.get(0);
 	}
 
-	static {
-		ExpandedHeightCoreContainer.LOGGER.info("Reading height configurations...");
-		worldHeight = new Int2IntOpenHashMap();
-		worldHeight.defaultReturnValue(ExpandedHeightConfig.defaultWorldHeight);
-		int globalMaxHeight = ExpandedHeightConfig.defaultWorldHeight;
-		File heightFile = new File("config/expandedheight/heights.json");
-		if(!heightFile.exists()){
-			File tempFile;
-			try {
-				tempFile = File.createTempFile("heights", "json");
-				tempFile.deleteOnExit();
-			} catch (IOException e) {
-				throw new RuntimeException("Error creating temporary config file", e);
+	static void readJson(JsonReader reader, Int2IntMap map) throws IOException {
+		reader.setLenient(true);
+		reader.beginObject();
+		while (reader.peek() != JsonToken.END_OBJECT) {
+			int name = Integer.parseInt(reader.nextName());
+			int height = reader.nextInt();
+			if ((height & 0xF) != 0){
+				ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Should be a multiple of 16!", height, name);
+				height |= 0xF;
+				height += 1;
 			}
-			try (Writer writer = new FileWriter(tempFile)) {
-				JsonWriter jsonWriter = new JsonWriter(writer);
-				jsonWriter.setIndent("\t");
-				jsonWriter.beginObject();
-				writer.append("\n\t//This file allows comments. These will not be regenerated if deleted, but won't harm the read if left");
-				writer.append("\n\t//Here are overrides for per-dimension height.");
-				writer.append("\n\t//Keys correspond to the dimension id, values to the maximal height");
-				jsonWriter.name("0");
-				jsonWriter.value(512);
-				jsonWriter.endObject();
-			} catch (IOException e){
-				throw new RuntimeException("Error writing default config", e);
+			if (height > ConfigManager.absoluteHeightLimit) {
+				ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Capping it to {}", height, name, ConfigManager.absoluteHeightLimit);
+				height = ConfigManager.absoluteHeightLimit;
 			}
-			try (
-				FileInputStream srcStream = new FileInputStream(tempFile);
-				FileOutputStream destStream = new FileOutputStream(heightFile)
-			){
-				destStream.getChannel().transferFrom(srcStream.getChannel(), 0, srcStream.getChannel().size());
-			} catch (IOException e) {
-				throw new RuntimeException("Error copying default config", e);
-			}
-
-
-			globalMaxHeight = 512;
-		} else {
-			try (Reader reader = new FileReader(heightFile)) {
-				JsonReader jsonReader = new JsonReader(reader);
-				jsonReader.setLenient(true);
-				jsonReader.beginObject();
-				while (jsonReader.peek() != JsonToken.END_OBJECT) {
-					int name = Integer.parseInt(jsonReader.nextName());
-					int height = jsonReader.nextInt();
-					if ((height & 0xF) != 0){
-						ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Should be a multiple of 16!", height, name);
-						height |= 0xF;
-						height += 1;
-					}
-					if (height > absoluteHeightLimit) {
-						ExpandedHeightCoreContainer.LOGGER.error("Trying to set an invalid world height of {} for dimension {}! Capping it to {}", height, name, absoluteHeightLimit);
-						height = absoluteHeightLimit;
-					}
-					if (height > globalMaxHeight) {
-						globalMaxHeight = height;
-					}
-					worldHeight.put(name, height);
-				}
-				jsonReader.endObject();
-			} catch (JsonParseException|NumberFormatException|IllegalStateException e) {
-				throw new RuntimeException("Malformed config file!", e);
-			} catch (IOException e) {
-				throw new RuntimeException("Error reading config, it is likely malformed", e);
-			}
+			map.put(name, height);
 		}
-		primerHeight = globalMaxHeight;
-		primerVolume = 256 * primerHeight;
-		primerYBits = 32 - Integer.numberOfLeadingZeros(primerHeight - 1);
-		buildLimit = globalMaxHeight;
+		reader.endObject();
+	}
+	static void writeJson(File outputFile, String[] comments, Int2IntMap heightMap){
+		File tempFile;
+		try {
+			tempFile = File.createTempFile(outputFile.getName()+"temp", "json");
+			tempFile.deleteOnExit();
+		} catch (IOException e) {
+			throw new RuntimeException("Error creating temporary config file", e);
+		}
+		try (Writer writer = new FileWriter(tempFile)) {
+			JsonWriter jsonWriter = new JsonWriter(writer);
+			jsonWriter.setIndent("\t");
+			jsonWriter.beginObject();
+			for(String comment: comments){
+				writer.append("\n\t//");
+				writer.append(comment);
+			}
+			for (Int2IntMap.Entry entry : heightMap.int2IntEntrySet()){
+				jsonWriter.name(String.valueOf(entry.getIntKey()));
+				jsonWriter.value(entry.getIntValue());
+			}
+			jsonWriter.endObject();
+		} catch (IOException e){
+			throw new RuntimeException("Error writing default config", e);
+		}
+		try (
+			FileInputStream srcStream = new FileInputStream(tempFile);
+			FileOutputStream destStream = new FileOutputStream(outputFile)
+		){
+			destStream.getChannel().transferFrom(srcStream.getChannel(), 0, srcStream.getChannel().size());
+		} catch (IOException e) {
+			throw new RuntimeException("Error copying default config", e);
+		}
 	}
 }

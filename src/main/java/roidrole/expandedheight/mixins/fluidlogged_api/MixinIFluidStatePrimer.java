@@ -18,7 +18,7 @@ public abstract class MixinIFluidStatePrimer {
 		remap = false
 	)
 	private int fixPrimerSize(int constant){
-		return ConfigManager.primerVolume;
+		return ConfigManager.primerVolume();
 	}
 
 	@Inject(
@@ -28,7 +28,7 @@ public abstract class MixinIFluidStatePrimer {
 		remap = false
 	)
 	private void rejectTooHighYPos(int x, int y, int z, FluidState fluidState, CallbackInfo ci){
-		if(y > ConfigManager.primerHeight){
+		if(y > ConfigManager.primerHeight()){
 			ci.cancel();
 		}
 	}

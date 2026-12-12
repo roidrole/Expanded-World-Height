@@ -2,8 +2,9 @@ package roidrole.expandedheight.config;
 
 import com.cleanroommc.configanytime.ConfigAnytime;
 import net.minecraftforge.common.config.Config;
+import roidrole.expandedheight.Tags;
 
-@Config(modid = "expandedheight", name = "expandedheight/general")
+@Config(modid = Tags.MOD_ID, name = Tags.MOD_ID+"/general")
 public class ExpandedHeightConfig {
 	public static int defaultWorldHeight = 256;
 
@@ -18,6 +19,12 @@ public class ExpandedHeightConfig {
 	@Config.RangeInt(min = 0, max = ConfigManager.absoluteHeightLimit - 8)
 	@Config.Comment("Vanilla default is 120")
 	public static int maxCaveHeight = 240;
+
+	@Config.Comment("Allows setting different worldgen max height and build limit. Might help with modded worldgen speed")
+	public static boolean separateWorldgenMaxHeight = false;
+
+	@Config.Comment("If separateWorldgenMaxHeight is true, the default worldgen max height")
+	public static int defaultWorldgenMaxHeight = 200;
 
 	static {
 		ConfigAnytime.register(ExpandedHeightConfig.class);

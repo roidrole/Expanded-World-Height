@@ -21,7 +21,7 @@ public abstract class MixinCarvers {
 		remap = false
 	)
 	private int useWorldHeightMinusOne(int constant){
-		return this.world.getHeight() - 1;
+		return this.world.getActualHeight() - 1;
 	}
 
 	//Method added by NoiseThreader
@@ -33,7 +33,7 @@ public abstract class MixinCarvers {
 		remap = false
 	)
 	private int useWorldHeightMinusOneWithNoiseThreader(int constant){
-		return this.world.getHeight() - 1;
+		return this.world.getActualHeight() - 1;
 	}
 
 }

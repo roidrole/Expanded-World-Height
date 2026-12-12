@@ -14,6 +14,6 @@ public abstract class MixinChunkGeneratorFlat {
 	)
 	private static int useOverWorldHeight(int constant){
 		//Take the height of the overworld as that is the only superflat world that is actually flat
-		return ConfigManager.getOverworldHeight();
+		return ConfigManager.getWorldgenHeightMap().get(0);
 	}
 }

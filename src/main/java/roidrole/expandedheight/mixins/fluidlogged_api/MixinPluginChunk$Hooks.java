@@ -28,6 +28,6 @@ public abstract class MixinPluginChunk$Hooks {
 		remap = false
 	)
 	private static int useWorldHeight(int constant, @Nonnull Chunk chunk){
-		return chunk.getWorld().getHeight();
+		return chunk.getWorld().getActualHeight();
 	}
 }
