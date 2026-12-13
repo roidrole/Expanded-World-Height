@@ -6,6 +6,7 @@ import roidrole.expandedheight.Tags;
 
 @Config(modid = Tags.MOD_ID, name = Tags.MOD_ID+"/general")
 public class ExpandedHeightConfig {
+	@Config.Comment("The default build limit if no override is specified in ./heights.json")
 	public static int defaultWorldHeight = 256;
 
 	@Config.Comment({
