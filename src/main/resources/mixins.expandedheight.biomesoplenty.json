@@ -1,0 +1,24 @@
+{
+	"package": "roidrole.expandedheight.mixins.biomesoplenty",
+	"required": true,
+	"refmap": "mixins.expandedheight.refmap.json",
+	"target": "@env(DEFAULT)",
+	"minVersion": "0.8.5",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [
+		"CommonMixinBOPBigFlora",
+		"CommonMixinBOPBiomes",
+		"CommonMixinBOPTrees",
+		"CommonMixinGeneratorSpikeAndHive",
+		"MixinChunkGeneratorOverworldBOP",
+		"MixinGeneratorBasicTree",
+		"MixinGeneratorDoubleFlora",
+		"MixinGeneratorFlora",
+		"MixinGeneratorHugeTree",
+		"MixinGeneratorRedwoodTreeThin",
+		"MixinGeneratorUtils$ScatterYMethod",
+		"MixinTerrainSettings"
+	],
+	"server": [],
+	"client": []
+}

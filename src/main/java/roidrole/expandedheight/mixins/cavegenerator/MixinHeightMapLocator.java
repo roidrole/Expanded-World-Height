@@ -25,6 +25,4 @@ public abstract class MixinHeightMapLocator {
 	private static int usePrimerHeightMinusOne(int constant){
 		return ConfigManager.primerHeight() - 1;
 	}
-
-	//TODO: Sea level if within scope
 }

@@ -16,6 +16,7 @@ For better results, you should consider overhauling worldgen to benefit from the
 ## Compatibility
 
 ### Compatible Mods
+- Biomes O Plenty
 - Cave Generator
 - Celeritas
 - Fluidlogged API
@@ -29,7 +30,7 @@ For better results, you should consider overhauling worldgen to benefit from the
 And many others. This list is far from exhaustive
 
 ### Known Incompatibilities
-- Alfheim Lighting Engine
+- Alfheim Lighting Engine. Support will come, presumably someday after release
 - Distant Horizons biome tint at high heights
 - Lost Cities generation is still limited to 256. Support is possible, but it's a lot of work. PRs appreciated!
 - Phosphor/Hesperus
@@ -40,6 +41,7 @@ And many others. This list is far from exhaustive
 - MasterEnderman, for making the wonderful logo
 - Karnatour, for helping out with Distant Horizons compat
 - pepelys, for making Pulsar Lighting Engine compatible with this mod
+- PentaractGaming, for making scripts and configs for a bunch of mods to help me test
 
 All the people who tested the early builds of the mod and reported issues:
 - Penteractgaming
