@@ -64,10 +64,11 @@ dependencies {
     runtimeOnly 'curse.maven:cave-generator-298582:3587417'
     runtimeOnly 'curse.maven:nether-api-1306115:9271331'
     //runtimeOnly 'curse.maven:the-lost-cities-269024:2861574'
-    runtimeOnly 'curse.maven:dimensional-control-229588:2739191'
-    runtimeOnly 'curse.maven:bnbgaminglib-229587:2698688'
-    runtimeOnly 'curse.maven:bnbgamingcore-274341:2991671'
+    //runtimeOnly 'curse.maven:dimensional-control-229588:2739191'
+    //runtimeOnly 'curse.maven:bnbgaminglib-229587:2698688'
+    //runtimeOnly 'curse.maven:bnbgamingcore-274341:2991671'
     //runtimeOnly 'curse.maven:biomes-o-plenty-220318:3558882'
+    runtimeOnly 'curse.maven:cofh-world-271384:2920434'
 
     //Supported mods
     compileOnly rfg.deobf(files("libs/01-celeritas-forge-mc12.2-2.5.0-dev.jar"))
@@ -91,6 +92,7 @@ dependencies {
     compileOnly rfg.deobf('curse.maven:the-lost-cities-269024:2861574')
     compileOnly rfg.deobf('curse.maven:dimensional-control-229588:2739191')
     compileOnly rfg.deobf('curse.maven:biomes-o-plenty-220318:3558882')
+    compileOnly rfg.deobf('curse.maven:cofh-world-271384:2920434')
 
 
     // Example - Dependency descriptor:

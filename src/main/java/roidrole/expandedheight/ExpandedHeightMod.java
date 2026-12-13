@@ -21,6 +21,7 @@ public class ExpandedHeightMod implements ILateMixinLoader {
 			"mixins.expandedheight.biomesoplenty.json",
 			"mixins.expandedheight.biometweaker.json",
 			"mixins.expandedheight.cavegenerator.json",
+			"mixins.expandedheight.cofhworld.json",
 			"mixins.expandedheight.celeritas.json",
 			"mixins.expandedheight.distanthorizons.json",
 			"mixins.expandedheight.fbp.json",
