@@ -12,6 +12,7 @@
 		"AccSPacketMultiblockChange",
 		"MixinAnvilChunkLoader",
 		"MixinBiome",
+		"MixinBlockChorusFlower",
 		"MixinChunk",
 		"MixinChunkCache",
 		"MixinChunkGeneratorFlat",
